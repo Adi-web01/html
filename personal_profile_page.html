@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya — Personal Profile</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --tag-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Header Banner & Avatar */
+    .banner {
+      height: 140px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    }
+
+    .profile-header {
+      padding: 0 2rem 1.5rem;
+      position: relative;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 4px solid var(--card);
+      margin-top: -56px;
+      background: #cbd5e1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header-info {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 0.15rem;
+    }
+
+    .location {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Sections */
+    section {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .skills-list li {
+      background: var(--tag-bg);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Education & Projects */
+    .item {
+      margin-bottom: 1rem;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .item-meta {
+      font-size: 0.825rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Social Footer */
+    footer {
+      padding: 1.25rem 2rem;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 520px) {
+      .profile-header, section, footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <div class="banner"></div>
+
+    <header class="profile-header">
+      <img
+        class="avatar"
+src="https://res.cloudinary.com/jerrick/image/upload/v1677750612/640071534cd23e001c0513e1.jpg"    
+alt="Aditya profile picture"
+      />
+      <div class="header-info">
+        <div>
+          <h1>Aditya</h1>
+          <p class="tagline">B.Tech Student &bull; Aspiring Software Developer</p>
+          <p class="location">NIET, Greater Noida, Uttar Pradesh</p>
+        </div>
+        <a href="mailto:aditya@example.com" class="btn">Contact Me</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p>
+        I am a B.Tech student at Noida Institute of Engineering and Technology (NIET),
+        Greater Noida. I am passionate about web development, programming, and building
+        practical software projects.
+      </p>
+    </section>
+
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <div class="item">
+        <div class="item-title">Bachelor of Technology (B.Tech)</div>
+        <div class="item-meta">Noida Institute of Engineering and Technology (NIET), Greater Noida</div>
+        <p>Focused on Data Structures, Web Technologies, and Software Engineering.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <ul class="skills-list">
+        <li>HTML5 &amp; CSS3</li>
+        <li>JavaScript</li>
+        <li>C / C++</li>
+        <li>Python</li>
+        <li>Data Structures</li>
+        <li>Git &amp; GitHub</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="item">
+        <div class="item-title">Personal Portfolio Website</div>
+        <div class="item-meta">HTML5 &bull; CSS3</div>
+        <p>A clean, responsive profile webpage created to showcase my academic background and technical skills.</p>
+      </div>
+      <div class="item">
+        <div class="item-title">College Mini Project</div>
+        <div class="item-meta">Academic Project &bull; NIET</div>
+        <p>A practical student project focused on problem-solving and core web development fundamentals.</p>
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:aditya@example.com">Email</a>
+    </footer>
+  </main>
+
+</body>
+</html>
