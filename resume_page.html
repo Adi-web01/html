@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya — Resume</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1e40af;
+      --accent-light: #eff6ff;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem;
+    }
+
+    .toolbar {
+      max-width: 800px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .print-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .resume-page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 2.5rem 2.75rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-details h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .role {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .contact-bar a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .contact-bar a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 1.5rem;
+    }
+
+    h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.85rem;
+    }
+
+    p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Experience / Education / Projects */
+    .entry {
+      margin-bottom: 1rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .entry-date {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .entry-subtitle {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    ul.bullets {
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    ul.bullets li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0.5rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .skill-category {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .skill-items {
+      color: var(--muted);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .resume-page {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .resume-page {
+        padding: 1.5rem;
+      }
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .contact-bar {
+        justify-content: center;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">Save as PDF / Print</button>
+  </div>
+
+  <main class="resume-page">
+    <header class="header">
+      <img
+        class="avatar"
+        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=300&h=300&fit=crop"
+        alt="Flower profile image"
+      />
+      <div class="header-details">
+        <h1>Aditya</h1>
+        <div class="role">B.Tech Undergraduate &bull; Aspiring Software Developer</div>
+        <div class="contact-bar">
+          <span>Greater Noida, Uttar Pradesh</span>
+          <span>&bull;</span>
+          <a href="mailto:digitaladitya@gmail,com.com">digitaladitya@gmail.com</a>
+          <span>&bull;</span>
+          <span>+91-0000000000</span>
+          <span>&bull;</span>
+          <a href="https://github.com" target="_blank" rel="noopener">github.com/aditya</a>
+          <span>&bull;</span>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">linkedin.com/in/aditya</a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Career Objective</h2>
+      <p>
+        Motivated B.Tech student at Noida Institute of Engineering and Technology (NIET), Greater Noida,
+        with a strong foundation in programming, data structures, and web development. Seeking internship
+        and entry-level software engineering opportunities to build impactful applications and expand technical expertise.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Bachelor of Technology (B.Tech)</span>
+          <span class="entry-date">2026 – 2030</span>
+        </div>
+        <div class="entry-subtitle">Noida Institute of Engineering and Technology (NIET), Greater Noida</div>
+        <p>Relevant Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Web Technologies.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Senior Secondary (Class XII)</span>
+          <span class="entry-date">2023</span>
+        </div>
+        <div class="entry-subtitle">CBSE / State Board &bull; Science &amp; Mathematics</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">Languages:</div>
+        <div class="skill-items">C, C++, Python, JavaScript (ES6+), HTML5, CSS3</div>
+
+        <div class="skill-category">Tools &amp; Platforms:</div>
+        <div class="skill-items">Git, GitHub, VS Code, Linux Basics</div>
+
+        <div class="skill-category">Core Concepts:</div>
+        <div class="skill-items">Data Structures &amp; Algorithms, OOP, Responsive Web Design</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Personal Resume &amp; Portfolio Webpage</span>
+          <span class="entry-date">HTML5, CSS3</span>
+        </div>
+        <ul class="bullets">
+          <li>Designed and built a clean, responsive single-page resume and personal profile with print-to-PDF support.</li>
+          <li>Structured semantic HTML5 sections for accessibility and cross-device readability.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Student Task &amp; Notes Manager</span>
+          <span class="entry-date">HTML, CSS, JavaScript</span>
+        </div>
+        <ul class="bullets">
+          <li>Created an interactive browser-based task tracker to organize college assignments and deadlines.</li>
+          <li>Implemented local storage persistence so tasks remain saved across browser sessions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Achievements &amp; Activities</h2>
+      <ul class="bullets">
+        <li>Active participant in coding contests and technical workshops at NIET Greater Noida.</li>
+        <li>Solved 150+ programming problems across online coding platforms.</li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
