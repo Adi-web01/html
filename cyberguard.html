@@ -1,0 +1,1688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERGUARD | Security Operations Center</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg: #080d17;
+    --sidebar: #0c1422;
+    --panel: #101b2c;
+    --panel2: #142238;
+    --border: #24354b;
+    --text: #e7edf6;
+    --muted: #8595aa;
+    --green: #35e6a1;
+    --blue: #58a6ff;
+    --red: #ff647c;
+    --yellow: #ffc766;
+    --purple: #aa91ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px 10px 30px;
+}
+
+.brand-icon {
+    background: #183e38;
+    color: var(--green);
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand small {
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.nav-label {
+    color: #62738a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 12px 12px;
+}
+
+.nav-item {
+    padding: 12px;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    color: var(--muted);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    text-align: left;
+    width: 100%;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--green);
+    background: #17342f;
+}
+
+.nav-item .nav-icon {
+    font-size: 17px;
+    width: 20px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px;
+    border-top: 1px solid var(--border);
+}
+
+.online {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-size: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 27px 32px;
+    max-width: 1700px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 32px;
+}
+
+.topbar h1 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.time {
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+}
+
+.icon-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 10px 13px;
+    color: var(--text);
+    border-radius: 8px;
+}
+
+.profile {
+    width: 36px;
+    height: 36px;
+    background: #183e38;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* STATUS BANNER */
+
+.banner {
+    background: linear-gradient(110deg, #103b34, #10263a);
+    border: 1px solid #276d59;
+    border-radius: 12px;
+    padding: 19px 23px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.banner-left {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.shield {
+    font-size: 28px;
+}
+
+.banner h3 {
+    font-size: 15px;
+    color: var(--green);
+}
+
+.banner p {
+    color: #9abbb1;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.badge {
+    background: #174b3c;
+    color: var(--green);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 20px;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-name {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #1c3048;
+}
+
+.stat-value {
+    font-size: 29px;
+    font-weight: 700;
+    margin: 15px 0 8px;
+    font-family: 'Space Mono', monospace;
+}
+
+.stat-foot {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.green { color: var(--green); }
+.red { color: var(--red); }
+.blue { color: var(--blue); }
+.yellow { color: var(--yellow); }
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 21px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 14px;
+}
+
+.panel-heading small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.select {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+/* CHART */
+
+.chart-wrap {
+    height: 205px;
+    position: relative;
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    padding: 10px 5px 27px;
+    border-bottom: 1px solid var(--border);
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 49px,
+        #ffffff0b 50px
+    );
+}
+
+.bar-group {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 7px;
+}
+
+.bar {
+    width: min(28px, 80%);
+    min-height: 5px;
+    background: linear-gradient(to top, #168b71, #39e7a2);
+    border-radius: 5px 5px 0 0;
+    transition: height .4s;
+}
+
+.bar-label {
+    position: absolute;
+    bottom: -22px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* SECURITY SCORE */
+
+.score-area {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 10px 0;
+}
+
+.score-ring {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(
+        var(--green) 0deg 306deg,
+        #263b4a 306deg 360deg
+    );
+    position: relative;
+}
+
+.score-ring::before {
+    content: "";
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: var(--panel);
+}
+
+.score-content {
+    position: relative;
+    text-align: center;
+}
+
+.score-content strong {
+    font-size: 33px;
+    font-family: 'Space Mono', monospace;
+}
+
+.score-content small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.score-label {
+    margin-top: 16px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+.score-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+    text-align: center;
+}
+
+/* THREAT TABLE */
+
+.table-tools {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search {
+    flex: 1;
+    min-width: 0;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 10px;
+    color: var(--text);
+    border-radius: 6px;
+    outline: none;
+    font-size: 12px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 12px;
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+}
+
+td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #24354b80;
+}
+
+.severity {
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.high { background: #47212c; color: var(--red); }
+.medium { background: #47371e; color: var(--yellow); }
+.low { background: #173d35; color: var(--green); }
+
+.resolve-btn {
+    background: #1a3446;
+    border: 1px solid #31506b;
+    color: var(--blue);
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+/* TOOL SECTIONS */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.tool-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.tool-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.tool-input {
+    width: 100%;
+    min-width: 0;
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 11px;
+    outline: none;
+}
+
+.action-btn {
+    background: var(--green);
+    color: #07150f;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 10px 14px;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.result {
+    display: none;
+    margin-top: 13px;
+    padding: 13px;
+    border-radius: 7px;
+    background: #172a36;
+    color: var(--green);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.result.warning {
+    color: var(--yellow);
+    background: #33291d;
+}
+
+.result.danger {
+    color: var(--red);
+    background: #38212b;
+}
+
+/* CHECKLIST */
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.check-item input {
+    accent-color: var(--green);
+    width: 16px;
+    height: 16px;
+}
+
+.progress {
+    height: 7px;
+    background: #273749;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: .3s;
+}
+
+/* ACTIVITY */
+
+.activity-item {
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #1d3046;
+}
+
+.activity-text {
+    font-size: 12px;
+}
+
+.activity-text p {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+/* NOTIFICATION */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    padding: 14px 19px;
+    background: #153b31;
+    border: 1px solid var(--green);
+    color: var(--green);
+    border-radius: 8px;
+    font-size: 12px;
+    z-index: 200;
+    display: none;
+    max-width: 90%;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .content-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .brand { padding: 0 4px 25px; }
+    .brand h2, .brand small, .nav-label,
+    .nav-item span:not(.nav-icon),
+    .sidebar-bottom { display: none; }
+
+    .brand-icon { width: 43px; }
+    .nav-item { justify-content: center; padding: 12px 5px; }
+    .nav-item .nav-icon { width: auto; }
+    .main { margin-left: 65px; width: calc(100% - 65px); padding: 20px 13px; }
+    .topbar { align-items: flex-start; }
+    .topbar h1 { font-size: 18px; }
+    .time { display: none; }
+    .banner { padding: 14px; }
+    .banner p { font-size: 10px; }
+    .tool-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:420px) {
+    .stats { gap: 9px; }
+    .card { padding: 13px; }
+    .stat-value { font-size: 23px; }
+    .badge { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">⌑</div>
+        <div>
+            <h2>CYBERGUARD</h2>
+            <small>SECURITY CENTER</small>
+        </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav-item active" onclick="goTo('overview',this)">
+        <span class="nav-icon">▦</span>
+        <span>Overview</span>
+    </button>
+
+    <button class="nav-item" onclick="goTo('threats',this)">
+        <span class="nav-icon">⚠</span>
+        <span>Threat Monitor</span>
+    </button>
+
+    <button class="nav-item" onclick="goTo('tools',this)">
+        <span class="nav-icon">⌘</span>
+        <span>Security Tools</span>
+    </button>
+
+    <button class="nav-item" onclick="goTo('audit',this)">
+        <span class="nav-icon">☑</span>
+        <span>Security Audit</span>
+    </button>
+
+    <button class="nav-item" onclick="goTo('activity',this)">
+        <span class="nav-icon">◷</span>
+        <span>Activity Logs</span>
+    </button>
+
+    <div class="sidebar-bottom">
+        <div class="online">
+            <span class="dot"></span>
+            Demo environment online
+        </div>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar" id="overview">
+
+        <div>
+            <h1>Security Overview</h1>
+            <p>Welcome back, Admin. Here's your security summary.</p>
+        </div>
+
+        <div class="top-actions">
+            <span class="time" id="clock">--:--:--</span>
+            <button class="icon-btn" onclick="showToast('All systems are operating in demo mode.')">🔔</button>
+            <div class="profile">A</div>
+        </div>
+
+    </header>
+
+
+    <!-- STATUS BANNER -->
+
+    <div class="banner">
+
+        <div class="banner-left">
+            <div class="shield">🛡️</div>
+            <div>
+                <h3>Security systems operational</h3>
+                <p>Demo environment is running. No live network scan is active.</p>
+            </div>
+        </div>
+
+        <span class="badge">● PROTECTED DEMO</span>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="card">
+            <div class="stat-top">
+                <span class="stat-name">Security Score</span>
+                <span class="stat-icon">🛡️</span>
+            </div>
+            <div class="stat-value green" id="securityScore">85%</div>
+            <div class="stat-foot">Demo assessment score</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-top">
+                <span class="stat-name">Active Threats</span>
+                <span class="stat-icon">⚠️</span>
+            </div>
+            <div class="stat-value red" id="activeThreats">03</div>
+            <div class="stat-foot">Unresolved demo alerts</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-top">
+                <span class="stat-name">Resolved Alerts</span>
+                <span class="stat-icon">✓</span>
+            </div>
+            <div class="stat-value blue" id="resolvedThreats">12</div>
+            <div class="stat-foot">Demo records resolved</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-top">
+                <span class="stat-name">System Status</span>
+                <span class="stat-icon">◉</span>
+            </div>
+            <div class="stat-value green" style="font-size:21px">ONLINE</div>
+            <div class="stat-foot">Local dashboard available</div>
+        </div>
+
+    </div>
+
+
+    <!-- CHART + SCORE -->
+
+    <div class="content-grid">
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h3>Security Event Activity</h3>
+                <small>ILLUSTRATIVE DATA</small>
+            </div>
+
+            <div class="chart-wrap" id="chart"></div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h3>Overall Security Score</h3>
+                <small>DEMO SCORE</small>
+            </div>
+
+            <div class="score-area">
+
+                <div class="score-ring" id="scoreRing">
+                    <div class="score-content">
+                        <strong id="ringScore">85</strong>
+                        <small>OUT OF 100</small>
+                    </div>
+                </div>
+
+                <div class="score-label">● Good Security Level</div>
+
+                <div class="score-note">
+                    Complete your security audit to improve this score.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- THREAT MONITOR -->
+
+    <div class="panel" id="threats">
+
+        <div class="panel-heading">
+            <h3>Threat Monitoring</h3>
+            <span class="badge">DEMO DATA</span>
+        </div>
+
+        <div class="table-tools">
+
+            <input
+                class="search"
+                type="text"
+                id="threatSearch"
+                placeholder="Search threats..."
+                oninput="renderThreats()"
+            >
+
+            <select class="select" id="severityFilter" onchange="renderThreats()">
+                <option value="all">All levels</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>THREAT</th>
+                        <th>SEVERITY</th>
+                        <th>SOURCE</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="threatTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="noThreats" style="display:none;color:var(--muted);padding:20px;text-align:center;font-size:12px">
+            No matching threats found.
+        </p>
+
+    </div>
+
+
+    <!-- SECURITY TOOLS -->
+
+    <div class="tool-grid" id="tools">
+
+        <!-- PASSWORD CHECKER -->
+
+        <div class="panel tool-card">
+
+            <div class="panel-heading">
+                <h3>🔐 Password Strength Checker</h3>
+            </div>
+
+            <p>
+                Test password strength locally.
+                Your password is not sent to a server.
+            </p>
+
+            <div class="input-row">
+
+                <input
+                    class="tool-input"
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Enter a test password"
+                >
+
+                <button class="action-btn" onclick="checkPassword()">
+                    CHECK
+                </button>
+
+            </div>
+
+            <div class="result" id="passwordResult"></div>
+
+        </div>
+
+
+        <!-- URL CHECKER -->
+
+        <div class="panel tool-card">
+
+            <div class="panel-heading">
+                <h3>🌐 URL Risk Checker</h3>
+            </div>
+
+            <p>
+                Check common suspicious URL patterns.
+                This is a heuristic check, not a reputation scan.
+            </p>
+
+            <div class="input-row">
+
+                <input
+                    class="tool-input"
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com"
+                >
+
+                <button class="action-btn" onclick="checkURL()">
+                    SCAN
+                </button>
+
+            </div>
+
+            <div class="result" id="urlResult"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AUDIT + ACTIVITY -->
+
+    <div class="content-grid" id="audit">
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h3>Security Audit Checklist</h3>
+                <small id="auditPercent">0% COMPLETE</small>
+            </div>
+
+            <div id="checklist">
+
+                <label class="check-item">
+                    <input type="checkbox" onchange="updateAudit()">
+                    Use strong and unique passwords
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" onchange="updateAudit()">
+                    Enable two-factor authentication
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" onchange="updateAudit()">
+                    Update operating system regularly
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" onchange="updateAudit()">
+                    Keep antivirus protection enabled
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" onchange="updateAudit()">
+                    Back up important files
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" onchange="updateAudit()">
+                    Review suspicious email links
+                </label>
+
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill" id="auditProgress"></div>
+            </div>
+
+        </div>
+
+
+        <div class="panel" id="activity">
+
+            <div class="panel-heading">
+                <h3>Recent Activity</h3>
+                <button class="select" onclick="clearActivity()">
+                    Clear
+                </button>
+            </div>
+
+            <div id="activityList"></div>
+
+        </div>
+
+    </div>
+
+
+    <footer style="text-align:center;color:var(--muted);font-size:11px;padding:25px 0">
+        CYBERGUARD SECURITY CENTER · EDUCATIONAL DEMO · © 2026
+    </footer>
+
+</main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =================================
+   CYBERGUARD JAVASCRIPT
+================================= */
+
+// DEMO THREAT DATABASE
+
+let threats = [
+    {
+        id: 1,
+        name: "Suspicious Login Attempt",
+        severity: "High",
+        source: "Demo IP: 192.0.2.10",
+        status: "Active"
+    },
+    {
+        id: 2,
+        name: "Unusual Traffic Pattern",
+        severity: "Medium",
+        source: "Demo Network",
+        status: "Active"
+    },
+    {
+        id: 3,
+        name: "Outdated Software Alert",
+        severity: "Low",
+        source: "Demo Device",
+        status: "Active"
+    },
+    {
+        id: 4,
+        name: "Repeated Login Failure",
+        severity: "High",
+        source: "Demo IP: 198.51.100.4",
+        status: "Resolved"
+    },
+    {
+        id: 5,
+        name: "Unknown Device Alert",
+        severity: "Medium",
+        source: "Demo Endpoint",
+        status: "Resolved"
+    }
+];
+
+let activities = [
+    {
+        icon: "🛡️",
+        title: "Dashboard initialized",
+        time: "System event"
+    },
+    {
+        icon: "📊",
+        title: "Security report loaded",
+        time: "Demo environment"
+    },
+    {
+        icon: "🔐",
+        title: "Password checker ready",
+        time: "Tool initialized"
+    }
+];
+
+
+/* FUNCTION 1: CLOCK */
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+/* FUNCTION 2: NAVIGATION */
+
+function goTo(id, button) {
+
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    document.querySelectorAll(".nav-item")
+        .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+
+}
+
+
+/* FUNCTION 3: TOAST NOTIFICATION */
+
+let toastTimer;
+
+function showToast(message) {
+
+    let toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 3000);
+
+}
+
+
+/* FUNCTION 4: RENDER THREATS */
+
+function renderThreats() {
+
+    let table = document.getElementById("threatTable");
+
+    let search = document.getElementById("threatSearch")
+        .value.toLowerCase();
+
+    let filter = document.getElementById("severityFilter").value;
+
+    let filtered = threats.filter(threat => {
+
+        let matchesSearch =
+            threat.name.toLowerCase().includes(search) ||
+            threat.source.toLowerCase().includes(search);
+
+        let matchesSeverity =
+            filter === "all" || threat.severity === filter;
+
+        return matchesSearch && matchesSeverity;
+
+    });
+
+    table.innerHTML = "";
+
+    document.getElementById("noThreats").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(threat => {
+
+        let row = document.createElement("tr");
+
+        let cells = [
+            threat.name,
+            threat.severity,
+            threat.source,
+            threat.status
+        ];
+
+        cells.forEach((value, index) => {
+
+            let td = document.createElement("td");
+
+            if(index === 1) {
+
+                let span = document.createElement("span");
+
+                span.className =
+                    "severity " + threat.severity.toLowerCase();
+
+                span.textContent = value;
+
+                td.appendChild(span);
+
+            } else {
+
+                td.textContent = value;
+
+            }
+
+            row.appendChild(td);
+
+        });
+
+        let actionCell = document.createElement("td");
+
+        if(threat.status === "Active") {
+
+            let button = document.createElement("button");
+
+            button.className = "resolve-btn";
+            button.textContent = "Resolve";
+
+            button.onclick = () => resolveThreat(threat.id);
+
+            actionCell.appendChild(button);
+
+        } else {
+
+            actionCell.textContent = "✓ Completed";
+
+            actionCell.style.color = "var(--green)";
+
+        }
+
+        row.appendChild(actionCell);
+        table.appendChild(row);
+
+    });
+
+    updateThreatStats();
+
+}
+
+
+/* FUNCTION 5: RESOLVE THREAT */
+
+function resolveThreat(id) {
+
+    let threat = threats.find(item => item.id === id);
+
+    if(!threat || threat.status === "Resolved") return;
+
+    threat.status = "Resolved";
+
+    addActivity(
+        "✓",
+        threat.name + " marked as resolved",
+        "Manual demo action"
+    );
+
+    renderThreats();
+
+    showToast("Threat marked as resolved!");
+
+}
+
+
+/* FUNCTION 6: UPDATE THREAT STATS */
+
+function updateThreatStats() {
+
+    let active = threats.filter(
+        t => t.status === "Active"
+    ).length;
+
+    let resolved = threats.filter(
+        t => t.status === "Resolved"
+    ).length;
+
+    document.getElementById("activeThreats").textContent =
+        String(active).padStart(2, "0");
+
+    document.getElementById("resolvedThreats").textContent =
+        String(resolved).padStart(2, "0");
+
+}
+
+
+/* FUNCTION 7: PASSWORD STRENGTH */
+
+function checkPassword() {
+
+    let password = document.getElementById("passwordInput").value;
+
+    let result = document.getElementById("passwordResult");
+
+    if(!password) {
+
+        showToast("Please enter a test password.");
+        return;
+
+    }
+
+    let score = 0;
+    let suggestions = [];
+
+    if(password.length >= 8) score += 1;
+    else suggestions.push("Use at least 8 characters.");
+
+    if(password.length >= 12) score += 1;
+
+    if(/[A-Z]/.test(password)) score += 1;
+    else suggestions.push("Add an uppercase letter.");
+
+    if(/[a-z]/.test(password)) score += 1;
+    else suggestions.push("Add a lowercase letter.");
+
+    if(/[0-9]/.test(password)) score += 1;
+    else suggestions.push("Add a number.");
+
+    if(/[^A-Za-z0-9]/.test(password)) score += 1;
+    else suggestions.push("Add a special character.");
+
+    let strength = "";
+    let className = "";
+
+    if(score <= 2) {
+
+        strength = "Weak";
+        className = "danger";
+
+    } else if(score <= 4) {
+
+        strength = "Moderate";
+        className = "warning";
+
+    } else {
+
+        strength = "Strong";
+        className = "";
+
+    }
+
+    result.className = "result " + className;
+
+    result.style.display = "block";
+
+    result.textContent =
+        "Strength: " + strength +
+        " | Score: " + score + "/6" +
+        " | " + (suggestions.length
+            ? suggestions.join(" ")
+            : "Good password characteristics.");
+
+    addActivity(
+        "🔐",
+        "Password strength checked: " + strength,
+        "Local browser check"
+    );
+
+}
+
+
+/* FUNCTION 8: URL RISK CHECKER */
+
+function checkURL() {
+
+    let input = document.getElementById("urlInput")
+        .value.trim();
+
+    let result = document.getElementById("urlResult");
+
+    if(!input) {
+
+        showToast("Enter a URL first.");
+        return;
+
+    }
+
+    let url;
+
+    try {
+
+        url = new URL(
+            /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(input)
+                ? input
+                : "https://" + input
+        );
+
+        if(!["http:", "https:"].includes(url.protocol)) {
+            throw new Error("Unsupported protocol");
+        }
+
+    } catch(error) {
+
+        result.className = "result danger";
+        result.style.display = "block";
+        result.textContent = "Invalid URL. Enter a valid HTTP or HTTPS address.";
+        return;
+
+    }
+
+    let warnings = [];
+
+    if(url.protocol !== "https:") {
+        warnings.push("Connection does not use HTTPS.");
+    }
+
+    if(url.username || url.password) {
+        warnings.push("URL contains embedded credentials.");
+    }
+
+    if(url.hostname.startsWith("xn--") ||
+       url.hostname.includes(".xn--")) {
+        warnings.push("Internationalized domain encoding detected.");
+    }
+
+    if(/^\d{1,3}(\.\d{1,3}){3}$/.test(url.hostname)) {
+        warnings.push("URL uses an IP address instead of a domain name.");
+    }
+
+    if(url.hostname.length > 50) {
+        warnings.push("Unusually long hostname.");
+    }
+
+    if(url.hostname.split(".").length > 5) {
+        warnings.push("Unusually many subdomains.");
+    }
+
+    let suspiciousWords = [
+        "login", "verify", "account", "secure",
+        "update", "free", "gift", "password"
+    ];
+
+    let lowerURL = url.href.toLowerCase();
+
+    if(suspiciousWords.some(word => lowerURL.includes(word))) {
+        warnings.push("Contains words often used in deceptive URLs.");
+    }
+
+    if(warnings.length >= 3) {
+
+        result.className = "result danger";
+
+        result.textContent =
+            "⚠ Multiple warning signs detected. " +
+            warnings.join(" ");
+
+    } else if(warnings.length > 0) {
+
+        result.className = "result warning";
+
+        result.textContent =
+            "Review carefully: " + warnings.join(" ");
+
+    } else {
+
+        result.className = "result";
+
+        result.textContent =
+            "No obvious warning signs detected by these simple checks. This does NOT mean the URL is safe.";
+
+    }
+
+    result.style.display = "block";
+
+    addActivity(
+        "🌐",
+        "URL checked: " + url.hostname,
+        "Local heuristic check"
+    );
+
+}
+
+
+/* FUNCTION 9: SECURITY AUDIT */
+
+function updateAudit() {
+
+    let checkboxes = document.querySelectorAll(
+        "#checklist input[type='checkbox']"
+    );
+
+    let completed = [...checkboxes].filter(
+        checkbox => checkbox.checked
+    ).length;
+
+    let percentage = Math.round(
+        (completed / checkboxes.length) * 100
+    );
+
+    document.getElementById("auditPercent").textContent =
+        percentage + "% COMPLETE";
+
+    document.getElementById("auditProgress").style.width =
+        percentage + "%";
+
+    document.getElementById("securityScore").textContent =
+        percentage === 100 ? "100%" : (70 + Math.round(percentage * 0.15)) + "%";
+
+    let score = percentage === 100
+        ? 100
+        : 70 + Math.round(percentage * 0.15);
+
+    document.getElementById("ringScore").textContent = score;
+
+    document.getElementById("scoreRing").style.background =
+        `conic-gradient(var(--green) ${score * 3.6}deg, #263b4a 0deg)`;
+
+}
+
+
+/* FUNCTION 10: ACTIVITY LOG */
+
+function addActivity(icon, title, time) {
+
+    activities.unshift({
+        icon,
+        title,
+        time: time + " · " + new Date().toLocaleTimeString()
+    });
+
+    activities = activities.slice(0, 8);
+
+    renderActivity();
+
+}
+
+
+/* FUNCTION 11: DISPLAY ACTIVITY */
+
+function renderActivity() {
+
+    let list = document.getElementById("activityList");
+
+    list.innerHTML = "";
+
+    activities.forEach(activity => {
+
+        let item = document.createElement("div");
+
+        item.className = "activity-item";
+
+        let icon = document.createElement("div");
+
+        icon.className = "activity-icon";
+        icon.textContent = activity.icon;
+
+        let content = document.createElement("div");
+
+        content.className = "activity-text";
+
+        let title = document.createElement("strong");
+        title.textContent = activity.title;
+
+        let time = document.createElement("p");
+        time.textContent = activity.time;
+
+        content.append(title, time);
+        item.append(icon, content);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+/* FUNCTION 12: CLEAR ACTIVITY */
+
+function clearActivity() {
+
+    activities = [];
+
+    renderActivity();
+
+    showToast("Activity log cleared.");
+
+}
+
+
+/* FUNCTION 13: RENDER CHART */
+
+function renderChart() {
+
+    let chart = document.getElementById("chart");
+
+    let values = [35, 55, 40, 75, 60, 90, 48, 70, 58, 85, 65, 95];
+
+    let labels = [
+        "1", "2", "3", "4", "5", "6",
+        "7", "8", "9", "10", "11", "12"
+    ];
+
+    values.forEach((value, index) => {
+
+        let group = document.createElement("div");
+
+        group.className = "bar-group";
+
+        let bar = document.createElement("div");
+
+        bar.className = "bar";
+        bar.style.height = value + "%";
+        bar.title = value + " illustrative events";
+
+        let label = document.createElement("span");
+
+        label.className = "bar-label";
+        label.textContent = labels[index];
+
+        group.append(bar, label);
+        chart.appendChild(group);
+
+    });
+
+}
+
+
+/* INITIALIZE DASHBOARD */
+
+renderThreats();
+renderActivity();
+renderChart();
+updateAudit();
+
+</script>
+
+</body>
+</html>
