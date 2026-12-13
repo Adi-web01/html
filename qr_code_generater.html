@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 460px;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #0004;
+    text-align: center;
+}
+
+.logo {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #243b55;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin: 15px 0 7px;
+    color: #333;
+}
+
+textarea, select, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+textarea:focus, select:focus, input:focus {
+    border-color: #635bdb;
+}
+
+.colors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+input[type="color"] {
+    height: 45px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.generate {
+    width: 100%;
+    background: #635bdb;
+    color: white;
+    margin-top: 22px;
+}
+
+.generate:hover {
+    background: #4b43bd;
+}
+
+.download {
+    background: #16834a;
+    color: white;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.download:hover {
+    background: #106b3b;
+}
+
+.reset {
+    background: #eee;
+    color: #333;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#qrBox {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px dashed #ccc;
+    border-radius: 12px;
+    display: none;
+    background: #fafafa;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    overflow: auto;
+}
+
+#qrcode img, #qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.result-title {
+    color: #243b55;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.message {
+    color: red;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+footer {
+    margin-top: 22px;
+    color: #aaa;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">📱</div>
+
+    <h1>QR Code Generator</h1>
+
+    <p class="subtitle">
+        Create and download your QR code instantly.
+    </p>
+
+    <label>Enter Text or Website URL</label>
+
+    <textarea id="qrText"
+    placeholder="https://example.com"></textarea>
+
+    <label>QR Code Size</label>
+
+    <select id="qrSize">
+        <option value="150">150 x 150</option>
+        <option value="200" selected>200 x 200</option>
+        <option value="250">250 x 250</option>
+        <option value="300">300 x 300</option>
+    </select>
+
+    <label>QR Code Colors</label>
+
+    <div class="colors">
+        <div>
+            <label>Foreground</label>
+            <input type="color" id="darkColor" value="#000000">
+        </div>
+
+        <div>
+            <label>Background</label>
+            <input type="color" id="lightColor" value="#ffffff">
+        </div>
+    </div>
+
+    <button class="generate" onclick="generateQR()">
+        Generate QR Code
+    </button>
+
+    <p class="message" id="error"></p>
+
+    <div id="qrBox">
+
+        <p class="result-title">Your QR Code</p>
+
+        <div id="qrcode"></div>
+
+        <button class="download" onclick="downloadQR()">
+            ⬇ Download QR Code
+        </button>
+
+        <button class="reset" onclick="resetQR()">
+            Reset
+        </button>
+
+    </div>
+
+    <footer>
+        © 2026 QR Generator | Made with HTML, CSS & JavaScript
+    </footer>
+
+</div>
+
+<script>
+
+let qr;
+
+function generateQR() {
+
+    const text = document.getElementById("qrText").value.trim();
+
+    const size = Number(document.getElementById("qrSize").value);
+
+    const dark = document.getElementById("darkColor").value;
+
+    const light = document.getElementById("lightColor").value;
+
+    const error = document.getElementById("error");
+
+    if (!text) {
+        error.innerText = "Please enter text or a URL!";
+        return;
+    }
+
+    if (dark.toLowerCase() === light.toLowerCase()) {
+        error.innerText = "Please choose two different colors!";
+        return;
+    }
+
+    if (!window.QRCode) {
+        error.innerText = "QR library could not load. Check your internet connection.";
+        return;
+    }
+
+    error.innerText = "";
+
+    const qrBox = document.getElementById("qrBox");
+
+    const qrContainer = document.getElementById("qrcode");
+
+    qrContainer.innerHTML = "";
+
+    qrBox.style.display = "block";
+
+    qr = new QRCode(qrContainer, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: dark,
+        colorLight: light,
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
+
+function downloadQR() {
+
+    const qrContainer = document.getElementById("qrcode");
+
+    const canvas = qrContainer.querySelector("canvas");
+
+    if (canvas) {
+
+        const link = document.createElement("a");
+
+        link.download = "my-qr-code.png";
+
+        link.href = canvas.toDataURL("image/png");
+
+        link.click();
+
+    } else {
+
+        alert("Please generate a QR code first!");
+
+    }
+}
+
+function resetQR() {
+
+    document.getElementById("qrText").value = "";
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    document.getElementById("qrBox").style.display = "none";
+
+    document.getElementById("error").innerText = "";
+
+}
+
+</script>
+
+</body>
+</html>
