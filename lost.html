@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost Item Report Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #dbeafe;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+h2 {
+    color: #1d4ed8;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 18px;
+    background: #2563eb;
+    color: white;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.search {
+    margin-bottom: 15px;
+}
+
+.item {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    background: #f8fafc;
+}
+
+.item h3 {
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.item p {
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.item img {
+    width: 100%;
+    max-width: 250px;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.delete {
+    background: #dc2626;
+}
+
+.delete:hover {
+    background: #b91c1c;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    flex: 1;
+    background: #eff6ff;
+    padding: 18px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.stat h2 {
+    margin: 0;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+#message {
+    margin-top: 15px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    .stats {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔍 Lost & Found Portal</h1>
+    <p>Report your lost belongings and help find them.</p>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <p>Total Reports</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Items This Month</p>
+            <h2 id="monthly">0</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📢 Report Lost Item</h2>
+
+        <form id="lostForm">
+
+            <label>Your Name</label>
+            <input type="text" id="owner"
+            placeholder="Enter your name" required>
+
+            <label>Item Name</label>
+            <input type="text" id="itemName"
+            placeholder="Example: Black Wallet" required>
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option>ID Card">ID Card</option>
+                <option>Books">Books</option>
+                <option>Electronics">Electronics</option>
+                <option>Wallet">Wallet</option>
+                <option>Keys">Keys</option>
+                <option>Clothing">Clothing</option>
+                <option>Other">Other</option>
+            </select>
+
+            <label>Where did you lose it?</label>
+            <input type="text" id="location"
+            placeholder="Example: College Library" required>
+
+            <label>Date Lost</label>
+            <input type="date" id="dateLost" required>
+
+            <label>Contact Number</label>
+            <input type="tel" id="phone"
+            placeholder="Enter contact number"
+            pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Describe Your Lost Item</label>
+            <textarea id="description"
+            placeholder="Write details to identify your item..."
+            required></textarea>
+
+            <label>Upload Item Photo (Optional)</label>
+            <input type="file" id="photo"
+            accept="image/*">
+
+            <img id="preview"
+            style="display:none;max-width:200px;margin-top:12px;border-radius:8px;">
+
+            <button type="submit">Submit Lost Report</button>
+
+            <p id="message"></p>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>📋 Lost Item Reports</h2>
+
+        <input class="search" type="text"
+        id="search"
+        placeholder="Search by item name or location..."
+        oninput="displayReports()">
+
+        <div id="reports"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Lost & Found Portal © 2026</p>
+    <p>Helping people find what they have lost.</p>
+</footer>
+
+<script>
+const STORAGE_KEY = "lostItemReports_v1";
+
+let reports = [];
+
+try {
+    reports = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    if (!Array.isArray(reports)) reports = [];
+} catch {
+    reports = [];
+}
+
+const form = document.getElementById("lostForm");
+const photoInput = document.getElementById("photo");
+const preview = document.getElementById("preview");
+
+let photoData = "";
+
+photoInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) {
+        photoData = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 1024 * 1024) {
+        alert("Please upload an image smaller than 1 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        photoData = e.target.result;
+        preview.src = photoData;
+        preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function saveReports() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+        return true;
+    } catch {
+        alert("Storage is full. Try removing some reports or photos.");
+        return false;
+    }
+}
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const report = {
+        id: Date.now() + Math.random(),
+        owner: document.getElementById("owner").value.trim(),
+        item: document.getElementById("itemName").value.trim(),
+        category: document.getElementById("category").value,
+        location: document.getElementById("location").value.trim(),
+        date: document.getElementById("dateLost").value,
+        phone: document.getElementById("phone").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        photo: photoData,
+        created: new Date().toISOString()
+    };
+
+    if (!report.owner || !report.item ||
+        !report.location || !report.date ||
+        !report.phone || !report.description) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    reports.unshift(report);
+
+    if (!saveReports()) {
+        reports.shift();
+        return;
+    }
+
+    document.getElementById("message").textContent =
+        "✅ Lost item report submitted successfully!";
+
+    form.reset();
+    photoData = "";
+    preview.style.display = "none";
+
+    displayReports();
+});
+
+function displayReports() {
+    const container = document.getElementById("reports");
+    const query = document.getElementById("search").value.toLowerCase();
+
+    container.innerHTML = "";
+
+    const filtered = reports.filter(r =>
+        r.item.toLowerCase().includes(query) ||
+        r.location.toLowerCase().includes(query) ||
+        r.category.toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+        container.textContent = "No matching reports found.";
+    }
+
+    filtered.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "item";
+
+        const title = document.createElement("h3");
+        title.textContent = "🔴 " + r.item;
+
+        const details = document.createElement("div");
+
+        const fields = [
+            "Category: " + r.category,
+            "Lost at: " + r.location,
+            "Date: " + r.date,
+            "Reported by: " + r.owner,
+            "Contact: " + r.phone,
+            "Description: " + r.description
+        ];
+
+        fields.forEach(value => {
+            const p = document.createElement("p");
+            p.textContent = value;
+            details.appendChild(p);
+        });
+
+        card.append(title, details);
+
+        if (r.photo) {
+            const img = document.createElement("img");
+            img.src = r.photo;
+            img.alt = "Lost item photo";
+            card.appendChild(img);
+        }
+
+        const del = document.createElement("button");
+        del.className = "delete";
+        del.textContent = "Delete Report";
+        del.onclick = () => deleteReport(r.id);
+
+        card.appendChild(del);
+        container.appendChild(card);
+    });
+
+    document.getElementById("total").textContent = reports.length;
+
+    const currentMonth = new Date().toISOString().slice(0, 7);
+
+    document.getElementById("monthly").textContent =
+        reports.filter(r => r.date.slice(0, 7) === currentMonth).length;
+}
+
+function deleteReport(id) {
+    if (!confirm("Are you sure you want to delete this report?")) {
+        return;
+    }
+
+    const oldReports = reports;
+    reports = reports.filter(r => r.id !== id);
+
+    if (!saveReports()) {
+        reports = oldReports;
+        return;
+    }
+
+    displayReports();
+}
+
+displayReports();
+</script>
+
+</body>
+</html>
