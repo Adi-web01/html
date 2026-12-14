@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Help Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(135deg, #991b1b, #ef4444);
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+h2 {
+    color: #b91c1c;
+    margin-bottom: 18px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+label {
+    font-weight: bold;
+}
+
+button {
+    padding: 12px 20px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #991b1b;
+}
+
+.emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.emergency {
+    background: #fef2f2;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.emergency h3 {
+    color: #b91c1c;
+    margin-bottom: 10px;
+}
+
+.emergency a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.donor {
+    background: #f8fafc;
+    padding: 16px;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.donor h3 {
+    margin-bottom: 8px;
+}
+
+.donor p {
+    margin: 5px 0;
+}
+
+footer {
+    background: #991b1b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚑 Emergency Help Portal</h1>
+    <p>Connecting People. Saving Lives.</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📞 Emergency Helpline Numbers</h2>
+
+        <div class="emergency-grid">
+
+            <div class="emergency">
+                <h3>🚑 Ambulance</h3>
+                <p>Emergency Medical Service</p>
+                <a href="tel:112">Call 112</a>
+            </div>
+
+            <div class="emergency">
+                <h3>🚨 Emergency</h3>
+                <p>National Emergency Number</p>
+                <a href="tel:112">Call 112</a>
+            </div>
+
+            <div class="emergency">
+                <h3>🔥 Fire</h3>
+                <p>Fire Emergency</p>
+                <a href="tel:101">Call 101</a>
+            </div>
+
+            <div class="emergency">
+                <h3>👮 Police</h3>
+                <p>Police Assistance</p>
+                <a href="tel:112">Call 112</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🩸 Register as a Blood Donor</h2>
+
+        <form id="donorForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+            placeholder="Enter your name" required>
+
+            <label>Blood Group</label>
+            <select id="blood" required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <label>City</label>
+            <input type="text" id="city"
+            placeholder="Enter your city" required>
+
+            <label>Contact Number</label>
+            <input type="tel" id="phone"
+            placeholder="10 digit mobile number"
+            pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>
+                <input type="checkbox" id="consent"
+                style="width:auto" required>
+                I agree to share my contact details with people
+                searching for blood donors.
+            </label>
+
+            <button type="submit">Register as Donor</button>
+        </form>
+
+        <p class="note">
+            Register only if you are willing to be contacted.
+            Actual blood donation eligibility must be confirmed
+            by a qualified medical professional.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>🔍 Find Blood Donors</h2>
+
+        <label>Choose Blood Group</label>
+        <select id="searchBlood">
+            <option value="">All Blood Groups</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <input type="text" id="searchCity"
+        placeholder="Search by city">
+
+        <div id="donorList"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Emergency Help Portal © 2026</p>
+    <p>Help Others. Make a Difference.</p>
+</footer>
+
+<script>
+const KEY = "emergencyDonors_v1";
+
+let donors = [];
+
+try {
+    donors = JSON.parse(localStorage.getItem(KEY)) || [];
+    if (!Array.isArray(donors)) donors = [];
+} catch {
+    donors = [];
+}
+
+function saveDonors() {
+    try {
+        localStorage.setItem(KEY, JSON.stringify(donors));
+        return true;
+    } catch {
+        alert("Unable to save data in this browser.");
+        return false;
+    }
+}
+
+document.getElementById("donorForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const donor = {
+        id: Date.now() + Math.random(),
+        name: document.getElementById("name").value.trim(),
+        blood: document.getElementById("blood").value,
+        city: document.getElementById("city").value.trim(),
+        phone: document.getElementById("phone").value.trim()
+    };
+
+    if (!donor.name || !donor.blood ||
+        !donor.city || !/^[0-9]{10}$/.test(donor.phone)) {
+        alert("Please enter valid details.");
+        return;
+    }
+
+    donors.push(donor);
+
+    if (!saveDonors()) {
+        donors.pop();
+        return;
+    }
+
+    alert("Donor registered successfully!");
+
+    this.reset();
+    displayDonors();
+});
+
+function displayDonors() {
+
+    const list = document.getElementById("donorList");
+
+    const blood = document.getElementById("searchBlood")
+    .value.toLowerCase();
+
+    const city = document.getElementById("searchCity")
+    .value.trim().toLowerCase();
+
+    list.innerHTML = "";
+
+    const filtered = donors.filter(d =>
+        (!blood || d.blood.toLowerCase() === blood) &&
+        d.city.toLowerCase().includes(city)
+    );
+
+    if (filtered.length === 0) {
+        list.textContent = "No matching donors found.";
+        return;
+    }
+
+    filtered.forEach(d => {
+
+        const card = document.createElement("div");
+        card.className = "donor";
+
+        const title = document.createElement("h3");
+        title.textContent = "🩸 " + d.name;
+
+        const group = document.createElement("p");
+        group.textContent = "Blood Group: " + d.blood;
+
+        const location = document.createElement("p");
+        location.textContent = "City: " + d.city;
+
+        const phone = document.createElement("p");
+        phone.textContent = "Contact: " + d.phone;
+
+        const call = document.createElement("a");
+        call.href = "tel:" + d.phone;
+        call.textContent = "Call Donor";
+
+        card.append(title, group, location, phone, call);
+        list.appendChild(card);
+    });
+}
+
+document.getElementById("searchBlood")
+.addEventListener("change", displayDonors);
+
+document.getElementById("searchCity")
+.addEventListener("input", displayDonors);
+
+displayDonors();
+</script>
+
+</body>
+</html>
