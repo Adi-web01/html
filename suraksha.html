@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Suraksha | Stay Safe Online</title>
+
+<style>
+:root {
+  --bg: #07111f;
+  --card: #101f32;
+  --text: #edf5ff;
+  --muted: #a8b8ca;
+  --blue: #38bdf8;
+  --green: #34d399;
+  --red: #fb7185;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: #0b192a;
+  border-bottom: 1px solid #263a50;
+}
+.logo { font-size: 23px; font-weight: bold; color: var(--blue); }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: var(--text); text-decoration: none; font-size: 14px; }
+nav a:hover { color: var(--blue); }
+
+.hero {
+  padding: 90px 8%;
+  text-align: center;
+  background: radial-gradient(circle at top, #12375b, #07111f 65%);
+}
+.tag {
+  color: var(--green);
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.hero h1 {
+  font-size: clamp(36px, 6vw, 65px);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+.hero h1 span { color: var(--blue); }
+.hero p { color: var(--muted); max-width: 650px; margin: auto; }
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: #04111f;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 25px;
+}
+.btn:hover { background: #7dd3fc; }
+
+section { padding: 65px 8%; }
+.section-title { text-align: center; margin-bottom: 35px; }
+.section-title h2 { font-size: 32px; margin-bottom: 8px; }
+.section-title p { color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid #263a50;
+  border-radius: 14px;
+  padding: 25px;
+  transition: .2s;
+}
+.card:hover { transform: translateY(-5px); border-color: var(--blue); }
+.emoji { font-size: 35px; margin-bottom: 12px; }
+.card h3 { margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+.highlight { background: #0b192a; }
+.checker {
+  max-width: 700px;
+  margin: auto;
+  background: var(--card);
+  border: 1px solid #263a50;
+  border-radius: 14px;
+  padding: 28px;
+}
+label { display: block; margin: 15px 0 7px; }
+input[type="text"], select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #40546b;
+  border-radius: 8px;
+  background: #07111f;
+  color: white;
+}
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  display: none;
+}
+.warning { background: #51212b; color: #fecdd3; }
+.safe { background: #123c34; color: #a7f3d0; }
+.neutral { background: #18334c; color: #bae6fd; }
+
+.quiz-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 28px;
+  background: var(--card);
+  border: 1px solid #263a50;
+  border-radius: 14px;
+}
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #40546b;
+  background: #0b192a;
+  color: white;
+  cursor: pointer;
+}
+.option:hover { border-color: var(--blue); }
+.option:disabled { cursor: default; opacity: .8; }
+#feedback { margin-top: 15px; color: var(--green); }
+#nextBtn { display: none; }
+
+.tips li { margin: 12px 0; color: var(--muted); }
+.emergency {
+  text-align: center;
+  background: linear-gradient(120deg, #12375b, #10283c);
+  border-radius: 16px;
+  padding: 35px;
+}
+.emergency h2 { font-size: 30px; }
+.emergency .number { color: var(--green); font-size: 45px; font-weight: bold; }
+.emergency a { color: var(--blue); }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  background: #050c16;
+}
+.small { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; }
+  .hero { padding: 65px 6%; }
+  section { padding: 50px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🛡️ Cyber Suraksha</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#threats">Scams</a>
+    <a href="#checker">Safety Checker</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="tag">YOUR DIGITAL SAFETY STARTS HERE</div>
+  <h1>Think Before You <span>Click.</span></h1>
+  <p>
+    Learn how to identify online scams, protect your personal
+    information and stay safe in the digital world.
+  </p>
+  <a href="#threats" class="btn">Explore Cyber Safety →</a>
+</div>
+
+<section id="threats">
+  <div class="section-title">
+    <h2>Common Online Scams</h2>
+    <p>Know the tricks scammers use to target people.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">💳</div>
+      <h3>UPI & Payment Fraud</h3>
+      <p>Scammers may send fake payment requests or ask you to scan a QR code to receive money. Never enter your UPI PIN to receive money.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎣</div>
+      <h3>Phishing Links</h3>
+      <p>Fake messages and websites may imitate banks, shopping apps or government services to steal your login details.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💼</div>
+      <h3>Fake Job Offers</h3>
+      <p>Fraudsters may promise high salaries or guaranteed jobs and demand registration or interview fees.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎭</div>
+      <h3>Deepfake Scams</h3>
+      <p>AI-generated voices and videos can imitate real people. Verify unusual requests through another trusted channel.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔐</div>
+      <h3>Password Theft</h3>
+      <p>Weak or reused passwords can put multiple accounts at risk. Use unique passwords and two-factor authentication.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📱</div>
+      <h3>Fake Customer Care</h3>
+      <p>Fraudsters may pretend to be customer support and ask for OTPs, passwords or remote access to your phone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="highlight" id="checker">
+  <div class="section-title">
+    <h2>Suspicious Message Checker</h2>
+    <p>Check a message for common scam warning signs.</p>
+  </div>
+
+  <div class="checker">
+    <label for="message">Paste a suspicious message:</label>
+    <input type="text" id="message" placeholder="Example: Your account will be blocked. Click now...">
+
+    <button class="btn" onclick="checkMessage()">Check Message</button>
+
+    <div id="result" class="result"></div>
+    <p class="small">
+      Educational tool only. This checker uses simple keyword patterns.
+      It cannot verify a message, website or sender as genuine.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>5 Golden Rules of Cyber Safety</h2>
+    <p>Small habits can protect your digital identity.</p>
+  </div>
+
+  <div class="card tips">
+    <ul>
+      <li>🔒 Never share your OTP, UPI PIN or passwords.</li>
+      <li>🔗 Do not click unknown or unexpected links.</li>
+      <li>📲 Enable two-factor authentication on important accounts.</li>
+      <li>🔑 Use strong and unique passwords.</li>
+      <li>🧠 Verify urgent money requests independently, even if they appear to come from someone you know.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="highlight" id="quiz">
+  <div class="section-title">
+    <h2>Test Your Cyber Knowledge</h2>
+    <p>Take this short quiz and check your awareness.</p>
+  </div>
+
+  <div class="quiz-box">
+    <p id="progress">Question 1 of 5</p>
+    <h3 id="question" style="margin-top:15px;">Loading question...</h3>
+    <div id="options"></div>
+    <p id="feedback"></p>
+    <button class="btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+    <h3 id="score"></h3>
+  </div>
+</section>
+
+<section id="help">
+  <div class="emergency">
+    <h2>Reported a Cyber Financial Fraud?</h2>
+    <p>Contact the national cybercrime helpline for assistance.</p>
+    <div class="number">1930</div>
+    <p>Official National Cyber Crime Reporting Portal</p>
+    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">
+      Visit cybercrime.gov.in →
+    </a>
+    <p class="small">
+      If money has been lost, contact your bank/payment provider immediately
+      as well. Preserve transaction IDs, messages and other evidence.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>🛡️ Cyber Suraksha | Stay Alert. Stay Secure.</p>
+  <p class="small">An educational project created using HTML, CSS and JavaScript.</p>
+</footer>
+
+<script>
+// MESSAGE SAFETY CHECKER
+function checkMessage() {
+  const message = document.getElementById("message").value.trim();
+  const result = document.getElementById("result");
+
+  if (!message) {
+    result.style.display = "block";
+    result.className = "result neutral";
+    result.textContent = "Please enter a message first.";
+    return;
+  }
+
+  const patterns = [
+    /urgent|immediately|act now|within \d+ hours/i,
+    /otp|upi pin|password|cvv|card number/i,
+    /prize|lottery|winner|free gift|reward/i,
+    /blocked|suspended|account will close/i,
+    /pay.*fee|registration fee|processing fee/i,
+    /click here|verify now|update kyc/i
+  ];
+
+  const matches = patterns.filter(pattern => pattern.test(message)).length;
+
+  result.style.display = "block";
+
+  if (matches >= 2) {
+    result.className = "result warning";
+    result.textContent =
+      "⚠️ Multiple warning signs found. Do not click links, share details or make payments until you independently verify the sender.";
+  } else if (matches === 1) {
+    result.className = "result neutral";
+    result.textContent =
+      "⚠️ A possible warning sign was found. Verify the message through an official channel before taking action.";
+  } else {
+    result.className = "result safe";
+    result.textContent =
+      "No listed warning keywords found. This does NOT mean the message is safe. Always verify the sender and context.";
+  }
+}
+
+// CYBER SAFETY QUIZ
+const questions = [
+  {
+    q: "Should you share your OTP with a caller claiming to be from your bank?",
+    options: ["Yes", "No", "Only sometimes", "If they ask politely"],
+    answer: 1,
+    explain: "Never share your OTP with anyone."
+  },
+  {
+    q: "What should you do before clicking an unknown link?",
+    options: ["Click immediately", "Forward it", "Verify the sender and URL", "Enter your password"],
+    answer: 2,
+    explain: "Always verify unexpected links before opening them."
+  },
+  {
+    q: "What is a UPI PIN used for?",
+    options: ["Receiving money", "Authorising payments", "Opening websites", "Sharing contacts"],
+    answer: 1,
+    explain: "A UPI PIN authorises payments. You do not need it to receive money."
+  },
+  {
+    q: "Which password is generally stronger?",
+    options: ["123456", "password", "Your name", "A long unique passphrase"],
+    answer: 3,
+    explain: "Use long, unique passwords or passphrases."
+  },
+  {
+    q: "Which helpline can assist with cyber financial fraud in India?",
+    options: ["100", "1930", "101", "1098"],
+    answer: 1,
+    explain: "The cyber financial fraud helpline in India is 1930."
+  }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[current];
+
+  document.getElementById("progress").textContent =
+    `Question ${current + 1} of ${questions.length}`;
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("score").textContent = "";
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option;
+    button.onclick = () => selectAnswer(index);
+    options.appendChild(button);
+  });
+}
+
+function selectAnswer(index) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const buttons = document.querySelectorAll(".option");
+
+  buttons.forEach(button => button.disabled = true);
+
+  if (index === q.answer) {
+    points++;
+    document.getElementById("feedback").textContent =
+      "✅ Correct! " + q.explain;
+  } else {
+    document.getElementById("feedback").textContent =
+      "❌ Incorrect. " + q.explain;
+  }
+
+  if (current < questions.length - 1) {
+    document.getElementById("nextBtn").style.display = "inline-block";
+  } else {
+    document.getElementById("score").textContent =
+      `Your Score: ${points} / ${questions.length}`;
+    document.getElementById("nextBtn").textContent = "Play Again";
+    document.getElementById("nextBtn").style.display = "inline-block";
+  }
+}
+
+function nextQuestion() {
+  if (current < questions.length - 1) {
+    current++;
+    loadQuestion();
+  } else {
+    current = 0;
+    points = 0;
+    document.getElementById("nextBtn").textContent = "Next Question →";
+    loadQuestion();
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
