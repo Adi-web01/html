@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TastyBite - Professional Billing System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #252b3b;
+}
+
+/* HEADER */
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ff9f43;
+}
+
+.header-right {
+    font-size: 14px;
+}
+
+/* MAIN LAYOUT */
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #7b8190;
+}
+
+/* DASHBOARD CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #e2e5ec;
+}
+
+.stat-card p {
+    color: #7b8190;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #172554;
+}
+
+/* BILLING BOX */
+
+.billing {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #e2e5ec;
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce0e8;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #4361ee;
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #4361ee;
+    color: white;
+}
+
+.primary:hover {
+    background: #2946cb;
+}
+
+.danger {
+    background: #ffe4e4;
+    color: #d62828;
+    padding: 7px 10px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 450px;
+}
+
+th, td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f4f6fb;
+    color: #606779;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+/* SUMMARY */
+
+.summary {
+    margin-top: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.grand-total {
+    font-size: 23px;
+    font-weight: bold;
+    color: #138a52;
+    border: none;
+}
+
+.invoice-buttons {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.secondary {
+    background: #e9edff;
+    color: #304bc2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+@media(max-width: 800px) {
+    .billing {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header, footer, .stats, .heading,
+    .customer-card, .product-card,
+    .invoice-buttons, .no-print {
+        display: none !important;
+    }
+
+    .container {
+        margin: 0;
+        padding: 0;
+    }
+
+    .billing {
+        display: block;
+    }
+
+    .card {
+        box-shadow: none;
+        padding: 10px;
+    }
+
+    #invoice {
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍽️ Tasty<span>Bite</span></div>
+    <div class="header-right">
+        Restaurant Management System
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Restaurant Billing Dashboard</h1>
+        <p>Create, manage and print customer invoices.</p>
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>🧾 Current Invoice</p>
+            <h2 id="invoiceNo">TB-1001</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>🍔 Total Items</p>
+            <h2 id="totalItems">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>💰 Total Amount</p>
+            <h2 id="dashboardTotal">₹0.00</h2>
+        </div>
+
+    </div>
+
+    <div class="billing">
+
+        <!-- LEFT SIDE -->
+
+        <div>
+
+            <div class="card customer-card">
+                <h2>👤 Customer Details</h2>
+
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="customerName"
+                    placeholder="Enter customer name">
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="mobile"
+                    placeholder="Enter 10 digit mobile number"
+                    pattern="[0-9]{10}">
+                </div>
+            </div>
+
+            <br>
+
+            <div class="card product-card">
+                <h2>🛒 Add Food Items</h2>
+
+                <div class="form-group">
+                    <label>Select Food Item</label>
+
+                    <select id="food">
+                        <option value="Burger|120">Burger - ₹120</option>
+                        <option value="Pizza|250">Pizza - ₹250</option>
+                        <option value="Biryani|180">Biryani - ₹180</option>
+                        <option value="Pasta|150">Pasta - ₹150</option>
+                        <option value="Sandwich|90">Sandwich - ₹90</option>
+                        <option value="Cold Drink|40">Cold Drink - ₹40</option>
+                        <option value="French Fries|100">French Fries - ₹100</option>
+                        <option value="Paneer Thali|200">Paneer Thali - ₹200</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity"
+                    min="1" value="1">
+                </div>
+
+                <button class="primary"
+                onclick="addItem()">
+                    + Add Item
+                </button>
+
+            </div>
+
+            <br>
+
+            <div class="card">
+                <h2>📋 Order Items</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Food</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderList">
+                            <tr>
+                                <td colspan="5">
+                                    No items added yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="card" id="invoice">
+
+            <h2>🧾 Invoice Summary</h2>
+
+            <div class="form-group">
+                <label>Discount (%)</label>
+                <input type="number" id="discount"
+                value="0" min="0" max="100"
+                oninput="calculateTotal()">
+            </div>
+
+            <div class="form-group">
+                <label>GST (%)</label>
+                <input type="number" id="gstRate"
+                value="5" min="0" max="100"
+                oninput="calculateTotal()">
+            </div>
+
+            <div class="summary">
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₹0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <strong id="discountValue">₹0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>GST</span>
+                    <strong id="gstValue">₹0.00</strong>
+                </div>
+
+                <div class="summary-row grand-total">
+                    <span>Grand Total</span>
+                    <span id="grandTotal">₹0.00</span>
+                </div>
+
+            </div>
+
+            <div class="invoice-buttons">
+
+                <button class="primary"
+                onclick="generateInvoice()">
+                    Generate Invoice
+                </button>
+
+                <button class="secondary"
+                onclick="window.print()">
+                    🖨️ Print / Save PDF
+                </button>
+
+                <button class="danger"
+                onclick="resetBill()">
+                    Clear New Bill
+                </button>
+
+            </div>
+
+            <p id="message"
+            style="color:green;margin-top:15px;text-align:center">
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <h3>🍽️ TastyBite Restaurant</h3>
+    <p>Fresh Food | Great Taste | Happy Customers</p>
+    <p>© 2026 TastyBite. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let items = [];
+let billNumber = 1001;
+
+function money(value) {
+    return "₹" + value.toFixed(2);
+}
+
+function addItem() {
+
+    let foodData = document.getElementById("food").value.split("|");
+
+    let name = foodData[0];
+    let price = Number(foodData[1]);
+
+    let quantity = Number(
+        document.getElementById("quantity").value
+    );
+
+    if(!Number.isInteger(quantity) || quantity < 1) {
+        alert("Enter a valid quantity!");
+        return;
+    }
+
+    let existing = items.find(item => item.name === name);
+
+    if(existing) {
+        existing.quantity += quantity;
+    } else {
+        items.push({
+            name: name,
+            price: price,
+            quantity: quantity
+        });
+    }
+
+    document.getElementById("quantity").value = 1;
+
+    renderItems();
+    calculateTotal();
+}
+
+function renderItems() {
+
+    let list = document.getElementById("orderList");
+
+    list.innerHTML = "";
+
+    if(items.length === 0) {
+        list.innerHTML =
+        '<tr><td colspan="5">No items added yet.</td></tr>';
+    }
+
+    items.forEach((item,index) => {
+
+        let total = item.price * item.quantity;
+
+        list.innerHTML += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${money(item.price)}</td>
+                <td>${item.quantity}</td>
+                <td>${money(total)}</td>
+                <td>
+                    <button class="danger"
+                    onclick="removeItem(${index})">
+                        ✖
+                    </button>
+                </td>
+            </tr>
+        `;
+
+    });
+
+    let count = items.reduce(
+        (sum,item) => sum + item.quantity,0
+    );
+
+    document.getElementById("totalItems").innerText = count;
+}
+
+function removeItem(index) {
+
+    items.splice(index,1);
+
+    renderItems();
+    calculateTotal();
+}
+
+function calculateTotal() {
+
+    let subtotal = items.reduce(
+        (sum,item) => sum + item.price * item.quantity,0
+    );
+
+    let discountRate = Number(
+        document.getElementById("discount").value
+    );
+
+    let gstRate = Number(
+        document.getElementById("gstRate").value
+    );
+
+    if(!Number.isFinite(discountRate) ||
+       !Number.isFinite(gstRate) ||
+       discountRate < 0 || discountRate > 100 ||
+       gstRate < 0 || gstRate > 100) {
+
+        document.getElementById("message").innerText =
+        "Enter valid discount and GST rates.";
+
+        return;
+    }
+
+    document.getElementById("message").innerText = "";
+
+    let discount = subtotal * discountRate / 100;
+
+    let taxableAmount = subtotal - discount;
+
+    let gst = taxableAmount * gstRate / 100;
+
+    let grandTotal = taxableAmount + gst;
+
+    document.getElementById("subtotal").innerText =
+    money(subtotal);
+
+    document.getElementById("discountValue").innerText =
+    money(discount);
+
+    document.getElementById("gstValue").innerText =
+    money(gst);
+
+    document.getElementById("grandTotal").innerText =
+    money(grandTotal);
+
+    document.getElementById("dashboardTotal").innerText =
+    money(grandTotal);
+
+    return grandTotal;
+}
+
+function generateInvoice() {
+
+    let name = document.getElementById("customerName").value.trim();
+
+    let mobile = document.getElementById("mobile").value.trim();
+
+    if(name === "") {
+        alert("Please enter customer name.");
+        return;
+    }
+
+    if(mobile !== "" && !/^[0-9]{10}$/.test(mobile)) {
+        alert("Please enter a valid 10 digit mobile number.");
+        return;
+    }
+
+    if(items.length === 0) {
+        alert("Please add at least one food item.");
+        return;
+    }
+
+    let total = calculateTotal();
+
+    if(total === undefined) return;
+
+    document.getElementById("invoiceNo").innerText =
+    "TB-" + billNumber;
+
+    document.getElementById("message").innerText =
+    "Invoice generated successfully!";
+
+    alert(
+        "Invoice generated successfully!\n" +
+        "Customer: " + name +
+        "\nInvoice: TB-" + billNumber +
+        "\nTotal: " + money(total)
+    );
+
+    billNumber++;
+}
+
+function resetBill() {
+
+    if(!confirm("Are you sure you want to clear this bill?")) {
+        return;
+    }
+
+    items = [];
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("mobile").value = "";
+    document.getElementById("discount").value = 0;
+    document.getElementById("gstRate").value = 5;
+    document.getElementById("quantity").value = 1;
+
+    document.getElementById("message").innerText = "";
+
+    renderItems();
+    calculateTotal();
+
+    document.getElementById("invoiceNo").innerText =
+    "TB-" + billNumber;
+}
+
+renderItems();
+calculateTotal();
+
+</script>
+
+</body>
+</html>
