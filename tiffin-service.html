@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Tiffin Service</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fffaf0;
+    color: #333;
+}
+
+/* Navbar */
+header {
+    background: #26734d;
+    color: white;
+    padding: 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav h2 {
+    font-size: 26px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Home */
+.home {
+    text-align: center;
+    padding: 100px 20px;
+    background: #f7d794;
+}
+
+.home h1 {
+    font-size: 42px;
+    color: #26734d;
+}
+
+.home p {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+.btn {
+    background: #26734d;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* Menu */
+.menu {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.menu h2, .pricing h2, .about h2, .contact h2 {
+    color: #26734d;
+    margin-bottom: 30px;
+}
+
+.food {
+    display: inline-block;
+    width: 260px;
+    background: white;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.food .emoji {
+    font-size: 60px;
+}
+
+.food h3 {
+    margin: 12px;
+}
+
+.food p {
+    margin: 10px;
+}
+
+.food button {
+    background: #e67e22;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Pricing */
+.pricing {
+    background: #e8f5e9;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.price-box {
+    display: inline-block;
+    background: white;
+    padding: 30px;
+    margin: 15px;
+    width: 230px;
+    border-radius: 10px;
+}
+
+.price-box h3 {
+    color: #26734d;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 28px;
+    color: #e67e22;
+    font-weight: bold;
+}
+
+/* About */
+.about {
+    text-align: center;
+    padding: 60px 20px;
+    line-height: 1.8;
+}
+
+/* Contact */
+.contact {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fff0d9;
+}
+
+input, textarea {
+    width: 90%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+footer {
+    background: #26734d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .home h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <h2>🍱 Apna Tiffin</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<section class="home" id="home">
+    <h1>Ghar Jaisa Khana, Har Din!</h1>
+    <p>Fresh, Healthy & Homemade Tiffin Service</p>
+    <p>Delicious food delivered to your doorstep.</p>
+    <button class="btn" onclick="orderNow()">Order Your Tiffin</button>
+</section>
+
+<section class="menu" id="menu">
+    <h2>Our Food Menu</h2>
+
+    <div class="food">
+        <div class="emoji">🍛</div>
+        <h3>Regular Tiffin</h3>
+        <p>4 Roti + Dal + Sabji + Rice</p>
+        <h3>₹70</h3>
+        <button onclick="order('Regular Tiffin',70)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <div class="emoji">🥗</div>
+        <h3>Special Tiffin</h3>
+        <p>5 Roti + Paneer + Dal + Rice + Salad</p>
+        <h3>₹120</h3>
+        <button onclick="order('Special Tiffin',120)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <div class="emoji">🍱</div>
+        <h3>Mini Tiffin</h3>
+        <p>3 Roti + Sabji + Salad</p>
+        <h3>₹50</h3>
+        <button onclick="order('Mini Tiffin',50)">Order Now</button>
+    </div>
+</section>
+
+<section class="pricing" id="pricing">
+    <h2>Monthly Tiffin Plans</h2>
+
+    <div class="price-box">
+        <h3>Basic Plan</h3>
+        <p>One Tiffin Daily</p>
+        <p class="price">₹1,800</p>
+        <p>Per Month</p>
+    </div>
+
+    <div class="price-box">
+        <h3>Standard Plan</h3>
+        <p>Lunch + Dinner</p>
+        <p class="price">₹3,500</p>
+        <p>Per Month</p>
+    </div>
+
+    <div class="price-box">
+        <h3>Premium Plan</h3>
+        <p>Special Daily Meals</p>
+        <p class="price">₹4,500</p>
+        <p>Per Month</p>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Our Tiffin Service</h2>
+    <p>
+        Apna Tiffin Service provides fresh, hygienic and
+        delicious homemade food.
+        Our mission is to provide healthy food to students,
+        office employees and families.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+    <form onsubmit="submitOrder(event)">
+        <input type="text" id="customer"
+        placeholder="Your Name" required>
+
+        <input type="tel" id="phone"
+        placeholder="Mobile Number"
+        pattern="[0-9]{10}" required>
+
+        <textarea id="address"
+        placeholder="Delivery Address" required></textarea>
+
+        <input type="text" id="food"
+        placeholder="Tiffin Name" required>
+
+        <button class="btn" type="submit">
+            Place Order
+        </button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Apna Tiffin Service</p>
+    <p>Fresh Food | Healthy Life ❤️</p>
+</footer>
+
+<script>
+function orderNow() {
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function order(foodName, price) {
+    document.getElementById("food").value = foodName;
+
+    alert(foodName + " selected! Price: ₹" + price);
+
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function submitOrder(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("customer").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+    let food = document.getElementById("food").value;
+
+    let message =
+        "Hello! I want to order a tiffin.%0A" +
+        "Name: " + encodeURIComponent(name) + "%0A" +
+        "Phone: " + encodeURIComponent(phone) + "%0A" +
+        "Address: " + encodeURIComponent(address) + "%0A" +
+        "Tiffin: " + encodeURIComponent(food);
+
+    alert("Your order details are ready!");
+
+    // Replace with your WhatsApp business number
+    let whatsappNumber = "91XXXXXXXXXX";
+
+    window.open(
+        "https://wa.me/" + whatsappNumber + "?text=" + message,
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
