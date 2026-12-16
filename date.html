@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date and Time</title>
+</head>
+<body>
+
+    <h2>Current Date and Time</h2>
+    <h3 id="date"></h3>
+    <h3 id="time"></h3>
+
+    <script>
+        function showDateTime() {
+            let today = new Date();
+
+            document.getElementById("date").innerHTML =
+                "Date: " + today.toLocaleDateString();
+
+            document.getElementById("time").innerHTML =
+                "Time: " + today.toLocaleTimeString();
+        }
+
+        showDateTime();
+        setInterval(showDateTime, 1000);
+    </script>
+
+</body>
+</html>
